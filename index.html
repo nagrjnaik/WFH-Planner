@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WFH Planner</title>
+  <title>WFO Planner</title>
   <style>
 
 :root{
@@ -108,7 +108,7 @@ button,input{font:inherit}
 <body>
   <div class="container">
     <div class="header">
-      <h1>WFH Planner</h1>
+      <h1>WFO Planner</h1>
       <p>Plan your work schedule, simply.</p>
       <button class="about-btn" onclick="openAbout()">About</button>
     </div>
@@ -180,7 +180,7 @@ button,input{font:inherit}
   <div class="modal" id="aboutModal">
     <div class="modal-content">
       <div class="modal-header">
-        <h2>About WFH Planner</h2>
+        <h2>About WFO Planner</h2>
         <button class="close-btn" onclick="closeAbout()">×</button>
       </div>
       <div class="modal-body">
@@ -335,41 +335,103 @@ button,input{font:inherit}
         throw new Error('Generate a calendar first.');
       }
 
-      const temp = document.createElement('div');
-      temp.style.cssText = 'position:fixed;left:-10000px;top:0;background:#fff;padding:30px;border-radius:20px;width:760px;';
-      const title = document.createElement('h2');
-      title.textContent = `WFH Planner - ${getMonthName(currentMonth)} ${currentYear}`;
-      title.style.cssText = 'text-align:center;margin:0 0 20px;color:#1f2937;font-size:28px;';
-      temp.appendChild(title);
+      const monthLabel = `${getMonthName(currentMonth)} ${currentYear}`;
+      const exportRoot = document.createElement('div');
+      exportRoot.style.cssText = 'position:fixed;left:-12000px;top:0;width:900px;padding:34px;background:#eef2f8;font-family:Inter,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif;color:#172033;';
 
+      const sheet = document.createElement('div');
+      sheet.style.cssText = 'overflow:hidden;background:#fff;border:1px solid #e0e6ef;border-radius:28px;box-shadow:0 18px 48px rgba(27,43,70,.12);';
+
+      const hero = document.createElement('div');
+      hero.style.cssText = 'position:relative;padding:34px 40px 30px;background:linear-gradient(125deg,#142c54 0%,#245dcc 68%,#477fe0 100%);color:#fff;';
+      const brand = document.createElement('div');
+      brand.textContent = 'WORK SCHEDULE';
+      brand.style.cssText = 'margin-bottom:13px;color:#c9dcff;font-size:12px;font-weight:800;letter-spacing:2.4px;';
+      const heading = document.createElement('div');
+      heading.textContent = 'WFO Planner';
+      heading.style.cssText = 'font-size:38px;line-height:1.1;font-weight:800;letter-spacing:-1.5px;';
+      const subheading = document.createElement('div');
+      subheading.textContent = 'My office & work-from-home plan';
+      subheading.style.cssText = 'margin-top:9px;color:#e3edff;font-size:16px;font-weight:500;';
+      const monthPill = document.createElement('div');
+      monthPill.textContent = monthLabel;
+      monthPill.style.cssText = 'display:inline-block;margin-top:22px;padding:9px 15px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;color:#fff;font-size:14px;font-weight:700;letter-spacing:.2px;';
+      hero.append(brand, heading, subheading, monthPill);
+      sheet.appendChild(hero);
+
+      const body = document.createElement('div');
+      body.style.cssText = 'padding:30px 34px 24px;background:#fff;';
+      const calendarCard = document.createElement('div');
+      calendarCard.style.cssText = 'padding:18px 18px 20px;background:#fbfcff;border:1px solid #e6ebf3;border-radius:20px;';
       const cal = document.getElementById('calendar').cloneNode(true);
-      cal.style.width = '100%';
-      temp.appendChild(cal);
+      cal.style.cssText = 'display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px;width:100%;';
+      cal.querySelectorAll('.calendar-day').forEach(day => {
+        if (day.classList.contains('header')) {
+          day.style.cssText = 'min-height:30px;aspect-ratio:auto;border:0;background:transparent;color:#748198;font-size:13px;font-weight:800;';
+        } else {
+          day.style.cssText += ';border-radius:12px;font-size:17px;font-weight:700;';
+        }
+      });
+      calendarCard.appendChild(cal);
+      body.appendChild(calendarCard);
 
-      const leg = document.getElementById('legend').cloneNode(true);
-      leg.style.display = 'grid';
-      leg.style.gridTemplateColumns = 'repeat(2,minmax(0,1fr))';
-      leg.style.gridTemplateRows = 'auto';
-      leg.style.paddingRight = '15px';
-      const shareButton = leg.querySelector('.share-btn');
-      if (shareButton) shareButton.remove();
-      temp.appendChild(leg);
-      document.body.appendChild(temp);
+      const legendTitle = document.createElement('div');
+      legendTitle.textContent = 'SCHEDULE KEY';
+      legendTitle.style.cssText = 'margin:25px 0 12px 2px;color:#7b879b;font-size:11px;font-weight:800;letter-spacing:1.8px;';
+      body.appendChild(legendTitle);
+
+      const legendGrid = document.createElement('div');
+      legendGrid.style.cssText = 'display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;';
+      const legendData = [
+        {label:'WFH',color:'#39ae7b',bg:'#e9f8f1'},
+        {label:'WFO',color:'#e99a43',bg:'#fff4e7'},
+        {label:'Leave',color:'#dc657b',bg:'#fff0f3'},
+        {label:'OD',color:'#5b8fdc',bg:'#edf4ff'}
+      ];
+      legendData.forEach(item => {
+        const chip = document.createElement('div');
+        chip.style.cssText = 'display:flex;align-items:center;gap:10px;padding:13px 14px;background:' + item.bg + ';border:1px solid ' + item.color + '33;border-radius:13px;color:#344258;font-size:15px;font-weight:750;';
+        const dot = document.createElement('span');
+        dot.style.cssText = 'width:12px;height:12px;flex:0 0 12px;border-radius:4px;background:' + item.color + ';';
+        const text = document.createElement('span');
+        text.textContent = item.label;
+        chip.append(dot, text);
+        legendGrid.appendChild(chip);
+      });
+      body.appendChild(legendGrid);
+
+      const footer = document.createElement('div');
+      footer.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:25px;padding-top:17px;border-top:1px solid #edf0f5;color:#8a95a7;font-size:12px;font-weight:600;';
+      const footerLeft = document.createElement('span');
+      footerLeft.textContent = 'WFO Planner';
+      const footerRight = document.createElement('span');
+      footerRight.textContent = 'Monthly work schedule';
+      footer.append(footerLeft, footerRight);
+      body.appendChild(footer);
+      sheet.appendChild(body);
+      exportRoot.appendChild(sheet);
+      document.body.appendChild(exportRoot);
 
       try {
-        const canvas = await html2canvas(temp, {scale:2,backgroundColor:'#ffffff',windowWidth:800});
+        const canvas = await html2canvas(exportRoot, {
+          scale:2,
+          backgroundColor:'#eef2f8',
+          width:968,
+          windowWidth:1000,
+          logging:false
+        });
         return await new Promise((resolve,reject) => {
           canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('PNG creation failed.')), 'image/png');
         });
       } finally {
-        temp.remove();
+        exportRoot.remove();
       }
     }
 
     function downloadBlob(blob) {
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
-      link.download = `wfh-planner-${currentYear}-${currentMonth}.png`;
+      link.download = `wfo-planner-${currentYear}-${currentMonth}.png`;
       link.href = url;
       link.click();
       window.setTimeout(() => URL.revokeObjectURL(url), 1500);
@@ -380,19 +442,19 @@ button,input{font:inherit}
       if (shareButton) shareButton.disabled = true;
       try {
         const blob = await createCalendarPng();
-        const file = new File([blob], `wfh-planner-${currentYear}-${currentMonth}.png`, {type:'image/png'});
+        const file = new File([blob], `wfo-planner-${currentYear}-${currentMonth}.png`, {type:'image/png'});
         if (navigator.share && navigator.canShare && navigator.canShare({files:[file]})) {
           await navigator.share({
             files:[file],
-            title:`WFH Planner - ${getMonthName(currentMonth)} ${currentYear}`,
-            text:'My work schedule'
+            title:`WFO Planner - ${getMonthName(currentMonth)} ${currentYear}`,
+            text:'My WFO and WFH schedule'
           });
         } else {
           downloadBlob(blob);
           if (navigator.share) {
             try {
               await navigator.share({
-                title:'WFH Planner',
+                title:'WFO Planner',
                 text:'Here is my work schedule.',
                 url:window.location.href
               });
