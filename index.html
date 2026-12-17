@@ -573,6 +573,123 @@
         padding: 8px;
       }
     }
+
+    /* Modern micro-interactions */
+    body {
+      background: radial-gradient(circle at top left, #e8edff 0, #f4f6fb 42%, #eef1f8 100%);
+      padding: 24px;
+    }
+
+    .container {
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: 0 24px 70px rgba(31, 41, 55, 0.14);
+    }
+
+    .header {
+      background: linear-gradient(120deg, #293c83 0%, #5369c9 55%, #7955a8 100%);
+    }
+
+    .input-group input {
+      outline: none;
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+
+    .input-group input:focus {
+      border-color: #667eea;
+      box-shadow: 0 0 0 4px rgba(102, 126, 234, .13);
+    }
+
+    .generate-btn, .export-btn, .about-btn, .close-btn {
+      transition: transform .22s cubic-bezier(.2,.8,.2,1), box-shadow .22s ease, filter .22s ease;
+    }
+
+    .generate-btn:hover, .export-btn:hover, .about-btn:hover {
+      transform: translateY(-2px) scale(1.015);
+      filter: brightness(1.05);
+    }
+
+    .generate-btn:active, .export-btn:active, .about-btn:active, .close-btn:active {
+      transform: scale(.96);
+    }
+
+    .generate-btn.is-loading {
+      opacity: .82;
+      cursor: wait;
+      pointer-events: none;
+    }
+
+    .generate-btn.is-loading::before {
+      content: "";
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      margin-right: 9px;
+      border: 2px solid rgba(255,255,255,.45);
+      border-top-color: white;
+      border-radius: 50%;
+      vertical-align: -2px;
+      animation: plannerSpin .7s linear infinite;
+    }
+
+    @keyframes plannerSpin { to { transform: rotate(360deg); } }
+
+    .radio-option label {
+      border-radius: 999px;
+      box-shadow: 0 2px 8px rgba(31, 41, 55, .04);
+      transition: background .25s ease, color .25s ease, border-color .25s ease,
+                  transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease;
+    }
+
+    .radio-option label:hover {
+      transform: translateY(-2px);
+      border-color: #a5b4fc;
+    }
+
+    .radio-option input[type="radio"]:checked + label {
+      box-shadow: 0 7px 16px rgba(102, 126, 234, .22);
+      animation: pillGlide .28s cubic-bezier(.2,.8,.2,1);
+    }
+
+    @keyframes pillGlide {
+      0% { transform: scale(.96); }
+      65% { transform: scale(1.035); }
+      100% { transform: scale(1); }
+    }
+
+    .calendar-day.clickable {
+      transition: transform .18s cubic-bezier(.2,.8,.2,1), box-shadow .18s ease,
+                  border-color .18s ease, background .18s ease;
+    }
+
+    .calendar-day.clickable:active {
+      transform: scale(.88);
+      box-shadow: 0 2px 7px rgba(31, 41, 55, .16);
+    }
+
+    .legend, .mode-selector {
+      border: 1px solid #edf0f7;
+      box-shadow: 0 5px 18px rgba(31, 41, 55, .035);
+    }
+
+    .modal-content {
+      box-shadow: 0 24px 70px rgba(0, 0, 0, .2);
+      animation: modalEnter .22s ease-out;
+    }
+
+    @keyframes modalEnter {
+      from { opacity: 0; transform: translateY(10px) scale(.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -589,7 +706,7 @@
           <label>📅 Select Month</label>
           <input type="month" id="monthPicker">
         </div>
-        <button class="generate-btn" onclick="generateCalendar()">✨ Generate Calendar</button>
+        <button class="generate-btn" id="generateBtn" onclick="generateCalendar()">✨ Generate Calendar</button>
       </div>
 
       <div class="mode-selector" id="modeSelector">
@@ -692,11 +809,27 @@
       currentMonth = parseInt(month);
       markedDays = {};
 
+      const generateBtn = document.getElementById('generateBtn');
+      generateBtn.classList.add('is-loading');
+      generateBtn.disabled = true;
+      generateBtn.setAttribute('aria-busy', 'true');
+      generateBtn.textContent = 'Building calendar…';
+
       buildCalendar();
 
       document.getElementById('modeSelector').classList.add('show');
       document.getElementById('legend').classList.add('show');
       document.getElementById('exportSection').classList.add('show');
+
+      window.setTimeout(() => {
+        generateBtn.classList.remove('is-loading');
+        generateBtn.disabled = false;
+        generateBtn.removeAttribute('aria-busy');
+        generateBtn.textContent = '✓ Calendar Ready';
+        window.setTimeout(() => {
+          generateBtn.textContent = '✨ Generate Calendar';
+        }, 1100);
+      }, 450);
     }
 
     function buildCalendar() {
