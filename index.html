@@ -49,14 +49,14 @@
     box-shadow: 0 22px 60px rgba(26, 38, 66, .16);
   }
 
-  .header {
+  .container > .header {
     position: relative;
     padding: 34px 28px 30px;
     text-align: center;
     color: #fff;
     background: linear-gradient(120deg, #202d55 0%, #35477f 58%, #4658a0 100%);
   }
-  .header h1 {
+  .container > .header h1 {
     margin: 0 0 8px;
     color: #fff;
     font-size: clamp(1.7rem, 4vw, 2.15rem);
@@ -64,7 +64,7 @@
     font-weight: 750;
     letter-spacing: -.04em;
   }
-  .header p { margin: 0; color: #dce4fa; font-size: .96rem; line-height: 1.5; }
+  .container > .header p { margin: 0; color: #dce4fa; font-size: .96rem; line-height: 1.5; }
 
   .about-btn {
     position: absolute;
@@ -332,9 +332,9 @@
   @media (max-width: 640px) {
     body { padding: 12px 8px; }
     .container { border-radius: 16px; }
-    .header { padding: 30px 16px 22px; }
-    .header h1 { font-size: 1.65rem; }
-    .header p { max-width: 300px; margin: 0 auto; font-size: .86rem; }
+    .container > .header { padding: 30px 16px 22px; }
+    .container > .header h1 { font-size: 1.65rem; }
+    .container > .header p { max-width: 300px; margin: 0 auto; font-size: .86rem; }
     .about-btn { position: static; margin-top: 15px; }
     .content { padding: 18px 13px; }
     .input-section { margin-bottom: 20px; }
@@ -575,7 +575,8 @@
       temp.appendChild(cal);
       
       const leg = document.getElementById('legend').cloneNode(true);
-      leg.style.display = 'flex';
+      leg.style.display = 'grid';
+      leg.style.gridTemplateColumns = 'repeat(2, minmax(0, 1fr))';
       leg.style.marginTop = '20px';
       temp.appendChild(leg);
       
@@ -601,12 +602,6 @@
 
       return;
 
-      /* Legacy download flow retained below for compatibility. */
-      
-      const link = document.createElement('a');
-      link.download = `wfh-planner-${currentYear}-${currentMonth}.png`;
-      link.href = canvas.toDataURL();
-      link.click();
     }
 
     function getMonthName(month) {
