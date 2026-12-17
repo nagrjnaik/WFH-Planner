@@ -698,43 +698,215 @@
       }
     }
 
+
+    /* Refined, minimal visual system */
+    :root {
+      color-scheme: light;
+      --ink: #20283a;
+      --muted: #687386;
+      --accent: #5865c9;
+      --line: #e6e9f1;
+      --surface: #f7f8fc;
+    }
+
+    body {
+      background: #f2f4f8;
+      color: var(--ink);
+      padding: 24px;
+    }
+
+    .container {
+      max-width: 880px;
+      border: 1px solid #e9ebf2;
+      border-radius: 22px;
+      box-shadow: 0 18px 55px rgba(32, 40, 58, .09);
+    }
+
+    .header {
+      background: linear-gradient(135deg, #303d72, #5865a9);
+      padding: 34px 24px;
+    }
+
+    .header h1 {
+      letter-spacing: -.035em;
+      font-size: clamp(1.65rem, 4vw, 2.1rem);
+    }
+
+    .header p { color: #e1e5f4; }
+
+    .about-btn {
+      border: 1px solid rgba(255,255,255,.28);
+      background: rgba(255,255,255,.12);
+      border-radius: 10px;
+      font-weight: 500;
+    }
+
+    .content { padding: 30px; }
+
+    .input-group label, .mode-selector h3 {
+      color: var(--ink);
+      font-weight: 650;
+    }
+
+    .input-group input {
+      border: 1px solid #dce1eb;
+      border-radius: 10px;
+      background: #fff;
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+
+    .input-group input:focus {
+      border-color: #7884d5;
+      box-shadow: 0 0 0 3px rgba(88,101,201,.12);
+      outline: none;
+    }
+
+    .generate-btn, .export-btn {
+      background: var(--accent);
+      border-radius: 10px;
+      box-shadow: 0 5px 12px rgba(88,101,201,.16);
+      letter-spacing: .01em;
+    }
+
+    .mode-selector, .legend {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+
+    .radio-option label {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      color: #465168;
+      font-weight: 550;
+    }
+
+    .radio-option input[type="radio"]:checked + label {
+      background: #5865c9;
+      border-color: #5865c9;
+      color: #fff;
+    }
+
+    .calendar { gap: 7px; }
+
+    .calendar-day {
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      color: #344056;
+      font-weight: 600;
+    }
+
+    .calendar-day.header {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .calendar-day.weekend {
+      color: #8991a2;
+      background: #f6f7fa;
+    }
+
+    .calendar-day.wfh {
+      background: #dff3eb;
+      color: #176b4c;
+      border-color: #bfe6d5;
+    }
+
+    .calendar-day.wfo {
+      background: #fff0d6;
+      color: #87530c;
+      border-color: #f5dfb7;
+    }
+
+    .calendar-day.holiday {
+      background: #fbe4e5;
+      color: #a63c45;
+      border-color: #f3c9cc;
+    }
+
+    .calendar-day.weekend-support {
+      background: #e3ebff;
+      color: #3154a5;
+      border-color: #c9d7fb;
+    }
+
+    .legend-item {
+      color: #465168;
+      font-weight: 550;
+    }
+
+    .legend-color { border: 0; border-radius: 5px; }
+    .legend-color.wfh { background: #35a77d; }
+    .legend-color.wfo { background: #e5a43b; }
+    .legend-color.holiday { background: #d96a72; }
+    .legend-color.weekend-support { background: #6386d5; }
+
+    .modal { background: rgba(22, 28, 43, .48); }
+    .modal-content {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: 0 24px 70px rgba(22,28,43,.18);
+    }
+
+    .credit-section {
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+
+    .modal-body a { color: var(--accent); }
+
+    @media (max-width: 768px) {
+      body { padding: 10px; }
+      .content { padding: 20px 16px; }
+      .header { padding: 25px 16px; }
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 8px; }
+      .content { padding: 16px 12px; }
+      .header { padding: 22px 14px; }
+      .calendar { gap: 4px; }
+      .calendar-day { border-radius: 7px; }
+      .radio-group { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
   </style>
 </head>
 <body>
   <div class="container">
     <div class="header">
-      <h1>🏡 WFH Planner</h1>
+      <h1> WFH Planner</h1>
       <p>Plan your WFH, WFO, holidays, and weekend support</p>
-      <button class="about-btn" onclick="openAbout()">ℹ️ About</button>
+      <button class="about-btn" onclick="openAbout()"> About</button>
     </div>
 
     <div class="content">
       <div class="input-section">
         <div class="input-group">
-          <label>📅 Select Month</label>
+          <label> Select Month</label>
           <input type="month" id="monthPicker">
         </div>
-        <button class="generate-btn" id="generateBtn" onclick="generateCalendar()">✨ Generate Calendar</button>
+        <button class="generate-btn" id="generateBtn" onclick="generateCalendar()"> Generate Calendar</button>
       </div>
 
       <div class="mode-selector" id="modeSelector">
-        <h3>🎨 Select Mode to Mark Days</h3>
+        <h3> Select Mode to Mark Days</h3>
         <div class="radio-group">
           <div class="radio-option">
             <input type="radio" id="wfhMode" name="mode" value="wfh" checked>
-            <label for="wfhMode">🏠 WFH</label>
+            <label for="wfhMode"> WFH</label>
           </div>
           <div class="radio-option">
             <input type="radio" id="wfoMode" name="mode" value="wfo">
-            <label for="wfoMode">🏢 WFO</label>
+            <label for="wfoMode"> WFO</label>
           </div>
           <div class="radio-option">
             <input type="radio" id="holidayMode" name="mode" value="holiday">
-            <label for="holidayMode">🌴 Holiday</label>
+            <label for="holidayMode"> Holiday</label>
           </div>
           <div class="radio-option">
             <input type="radio" id="weekendMode" name="mode" value="weekend">
-            <label for="weekendMode">💼 Weekend</label>
+            <label for="weekendMode"> Weekend</label>
           </div>
         </div>
       </div>
@@ -746,24 +918,24 @@
       <div class="legend" id="legend">
         <div class="legend-item">
           <div class="legend-color wfh"></div>
-          <span>🏠 Work From Home</span>
+          <span> Work From Home</span>
         </div>
         <div class="legend-item">
           <div class="legend-color wfo"></div>
-          <span>🏢 Work From Office</span>
+          <span> Work From Office</span>
         </div>
         <div class="legend-item">
           <div class="legend-color holiday"></div>
-          <span>🌴 Holiday</span>
+          <span> Holiday</span>
         </div>
         <div class="legend-item">
           <div class="legend-color weekend-support"></div>
-          <span>💼 Weekend Support</span>
+          <span> Weekend Support</span>
         </div>
       </div>
 
       <div class="export-section" id="exportSection">
-        <button class="export-btn" onclick="downloadCalendar()">⬇️ Download</button>
+        <button class="export-btn" onclick="downloadCalendar()"> Download</button>
       </div>
     </div>
   </div>
@@ -777,7 +949,7 @@
       <div class="modal-body">
         <p>A modern, intuitive tool to plan your work-from-home, work-from-office, holidays, and weekend support schedules.</p>
         
-        <h3>✨ Features</h3>
+        <h3> Features</h3>
         <ul>
           <li>Interactive calendar with visual planning</li>
           <li>Download calendar as PNG image with legend</li>
@@ -786,14 +958,14 @@
         </ul>
 
         <div class="credit-section">
-          <h3>👨‍💻 Created By</h3>
+          <h3> Created By</h3>
           <p><strong>Nagraj Naik</strong></p>
           <p>
-            🔗 <a href="https://github.com/nagrjnaik" target="_blank">GitHub</a><br>
-            💼 <a href="https://www.linkedin.com/in/nagraj-naik-314710154" target="_blank">LinkedIn</a>
+             <a href="https://github.com/nagrjnaik" target="_blank">GitHub</a><br>
+             <a href="https://www.linkedin.com/in/nagraj-naik-314710154" target="_blank">LinkedIn</a>
           </p>
           <p style="margin-top: 15px; font-size: 0.9rem; font-style: italic; color: #6b7280;">
-            This entire project is vibe coded using ChatGPT and Claude Sonnet 4.5 ✨
+            This entire project is vibe coded using ChatGPT and Claude Sonnet 4.5 
           </p>
         </div>
       </div>
@@ -835,7 +1007,7 @@
         generateBtn.removeAttribute('aria-busy');
         generateBtn.textContent = '✓ Calendar Ready';
         window.setTimeout(() => {
-          generateBtn.textContent = '✨ Generate Calendar';
+          generateBtn.textContent = ' Generate Calendar';
         }, 1100);
       }, 450);
     }
