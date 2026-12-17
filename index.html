@@ -21,10 +21,10 @@ body{padding:32px 16px;display:flex;justify-content:center;align-items:flex-star
  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 button,input{font:inherit}
 .container{width:min(100%,680px);margin:auto;overflow:hidden;background:var(--surface);border:1px solid #e5e9f0;border-radius:24px;box-shadow:0 12px 38px rgba(25,39,66,.07)}
-.container>.header{position:relative;padding:26px 26px 22px;text-align:left;color:var(--ink);background:#fff;border-bottom:1px solid var(--line)}
+.container>.header{position:relative;padding:30px 26px 24px;text-align:left;color:var(--ink);background:linear-gradient(135deg,#fff 0%,#f7f9ff 100%);border-bottom:1px solid var(--line)}
 .container>.header h1{margin:0 0 5px;color:var(--ink);font-size:clamp(1.5rem,4vw,1.85rem);line-height:1.15;font-weight:750;letter-spacing:-.045em}
-.container>.header p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.45}
-.about-btn{position:absolute;top:25px;right:25px;padding:8px 13px;color:#34415a;background:var(--soft);border:1px solid var(--line);border-radius:999px;font-size:.8rem;font-weight:650;cursor:pointer;transition:.18s ease}
+.container>.header p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.45;letter-spacing:.005em}
+.about-btn{position:absolute;top:25px;right:25px;padding:8px 13px;color:#244b91;background:#edf3ff;border:1px solid #d9e5fb;border-radius:999px;font-size:.8rem;font-weight:650;cursor:pointer;transition:.18s ease}
 .about-btn:hover{background:#edf1f7}.about-btn:active{transform:scale(.97)}
 .content{padding:22px 26px 26px}
 .input-section{display:flex;align-items:end;justify-content:flex-start;gap:10px;margin:0 0 18px}
@@ -40,25 +40,22 @@ button,input{font:inherit}
 .mode-selector,.legend{padding:15px;background:var(--soft);border:1px solid var(--line);border-radius:16px}
 .mode-selector{display:none;margin-bottom:17px}.mode-selector.show{display:block}
 .mode-selector h3{margin:0 0 11px;color:#45516a;font-size:.8rem;font-weight:700}
-.radio-group{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:4px;background:#e7ebf2;border:1px solid #dce2eb;border-radius:999px;isolation:isolate}
-.radio-group:before{content:"";position:absolute;z-index:-1;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/4);border-radius:999px;background:#fff;box-shadow:0 2px 7px rgba(26,42,70,.14);transition:transform .24s cubic-bezier(.2,.8,.2,1)}
-.radio-group:has(#wfoMode:checked):before{transform:translateX(100%)}
-.radio-group:has(#holidayMode:checked):before{transform:translateX(200%)}
-.radio-group:has(#weekendMode:checked):before{transform:translateX(300%)}
-.radio-option{min-width:0}
+.radio-group{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:4px;background:#e7ebf2;border:1px solid #dce2eb;border-radius:999px;isolation:isolate;overflow:hidden}
+.radio-indicator{position:absolute;z-index:0;top:4px;bottom:4px;left:4px;width:calc((100% - 8px - 9px)/4);border-radius:999px;background:#fff;box-shadow:0 2px 7px rgba(26,42,70,.14);transform:translateX(calc(var(--active-index,0)* (100% + 3px)));transition:transform .24s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.radio-option{position:relative;z-index:1;min-width:0}
 .radio-option input[type=radio]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-.radio-option label{display:flex;min-height:39px;align-items:center;justify-content:center;gap:7px;padding:7px 5px;color:#566176;background:transparent;border:1px solid transparent;border-radius:999px;text-align:center;font-size:.8rem;font-weight:650;white-space:nowrap;cursor:pointer;transition:color .18s}
+.radio-option label{display:flex;min-height:39px;align-items:center;justify-content:center;gap:7px;padding:7px 5px;color:#566176;background:transparent;border:1px solid transparent;border-radius:999px;text-align:center;font-size:.8rem;font-weight:650;white-space:nowrap;cursor:pointer;transition:color .18s;position:relative;z-index:1}
 .radio-option label:before{content:"";width:12px;height:12px;flex:0 0 12px;border:1.5px solid #9aa5b6;border-radius:50%;background:transparent;transition:background .18s,border-color .18s}
 .radio-option input:checked+label{color:#183f8e}
 .radio-option input:checked+label:before{border-color:var(--blue);background:var(--blue);box-shadow:inset 0 0 0 3px #fff}
 .radio-option input:focus-visible+label{outline:3px solid rgba(36,99,211,.24);outline-offset:2px}
-.calendar-container{margin:0 0 17px}
+.calendar-container{margin:0 0 17px;padding:12px;background:#fbfcfe;border:1px solid #e8edf4;border-radius:16px}
 .calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;width:100%}
 .calendar-day{display:flex;width:100%;min-width:0;aspect-ratio:1;align-items:center;justify-content:center;color:#303b50;background:#fff;border:1px solid #e2e7ef;border-radius:11px;font-size:.9rem;font-weight:650;user-select:none;transition:background .15s,border-color .15s,transform .15s}
 .calendar-day.header{aspect-ratio:auto;min-height:26px;color:#758198;background:transparent;border:0;font-size:.7rem;font-weight:750;cursor:default}
 .calendar-day.clickable{cursor:pointer;touch-action:manipulation}
 @media(hover:hover) and (pointer:fine){.calendar-day.clickable:hover{border-color:#8ba9dc;box-shadow:0 2px 8px rgba(30,65,120,.1)}}
-.calendar-day.clickable:active{transform:scale(.94)}
+.calendar-day.clickable:active{transform:scale(.96)}
 .calendar-day.weekend{color:#873f50;background:#fff0f2;border-color:#edc5cd}
 .calendar-day.wfh{color:var(--green-ink);background:var(--green);border-color:#70c99f}
 .calendar-day.wfo{color:var(--orange-ink);background:var(--orange);border-color:#e9a85e}
@@ -86,16 +83,16 @@ button,input{font:inherit}
  .input-section{gap:8px;margin-bottom:14px}.input-group{flex:1 1 auto;width:auto;min-width:0}
  .input-group input{min-height:42px;font-size:.85rem}.generate-btn{flex:0 0 auto;min-height:42px;padding:9px 13px;font-size:.8rem}
  .mode-selector,.legend{padding:12px}.radio-group{grid-template-columns:repeat(4,minmax(0,1fr))}
- .radio-option label{min-height:38px;gap:4px;padding:6px 2px;font-size:.7rem}
+ .radio-option label{min-height:38px;gap:4px;padding:6px 2px;font-size:.74rem}
  .radio-option label:before{width:10px;height:10px;flex-basis:10px}
- .calendar{gap:4px}.calendar-day{border-radius:8px;font-size:.82rem}.calendar-day.header{min-height:23px;font-size:.67rem}
+ .calendar-container{padding:9px}.calendar{gap:4px}.calendar-day{border-radius:8px;font-size:.82rem}.calendar-day.header{min-height:23px;font-size:.67rem}
  .legend{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}.legend-item{font-size:.74rem}.export-btn{width:100%;min-height:42px}
 }
 @media(max-width:360px){
  .container>.header h1{font-size:1.4rem}.about-btn{top:16px;right:12px;padding:6px 9px}
  .input-section{flex-direction:column;align-items:stretch}.generate-btn{width:100%}
- .radio-option label{font-size:.64rem;gap:3px}.radio-option label:before{display:none}
- .calendar{gap:3px}.calendar-day{font-size:.76rem;border-radius:6px}.legend-item{font-size:.7rem}
+ .radio-option label{font-size:.68rem;gap:3px}.radio-option label:before{display:none}
+ .calendar-container{padding:7px}.calendar{gap:3px}.calendar-day{font-size:.76rem;border-radius:6px}.legend-item{font-size:.7rem}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
@@ -105,7 +102,7 @@ button,input{font:inherit}
   <div class="container">
     <div class="header">
       <h1>WFH Planner</h1>
-      <p>Plan your WFH, WFO, holidays, and weekend support</p>
+      <p>Plan your work schedule, simply.</p>
       <button class="about-btn" onclick="openAbout()">About</button>
     </div>
 
@@ -119,8 +116,8 @@ button,input{font:inherit}
       </div>
 
       <div class="mode-selector" id="modeSelector">
-        <h3>Type · choose one, then tap dates</h3>
-        <div class="radio-group">
+        <div class="radio-group" role="radiogroup" aria-label="Mark calendar dates">
+          <span class="radio-indicator" aria-hidden="true"></span>
           <div class="radio-option">
             <input type="radio" id="wfhMode" name="mode" value="wfh" checked>
             <label for="wfhMode">WFH</label>
@@ -131,11 +128,11 @@ button,input{font:inherit}
           </div>
           <div class="radio-option">
             <input type="radio" id="holidayMode" name="mode" value="holiday">
-            <label for="holidayMode">Holiday</label>
+            <label for="holidayMode">Leave</label>
           </div>
           <div class="radio-option">
             <input type="radio" id="weekendMode" name="mode" value="weekend">
-            <label for="weekendMode">Weekend support</label>
+            <label for="weekendMode">OD</label>
           </div>
         </div>
       </div>
@@ -155,11 +152,11 @@ button,input{font:inherit}
         </div>
         <div class="legend-item">
           <div class="legend-color holiday"></div>
-          <span>Holiday</span>
+          <span>Leave</span>
         </div>
         <div class="legend-item">
           <div class="legend-color weekend-support"></div>
-          <span>Weekend</span>
+          <span>OD</span>
         </div>
       </div>
 
@@ -183,7 +180,7 @@ button,input{font:inherit}
           <li>Interactive calendar with visual planning</li>
           <li>Download calendar as PNG image with legend</li>
           <li>Mobile-friendly responsive design</li>
-          <li>4 marking modes: WFH, WFO, Holiday, Weekend Support</li>
+          <li>4 marking modes: WFH, WFO, Leave, OD</li>
         </ul>
 
         <div class="credit-section">
@@ -206,6 +203,20 @@ button,input{font:inherit}
     let currentYear, currentMonth;
     let markedDays = {};
 
+    function updateModeIndicator() {
+      const group = document.querySelector('.radio-group');
+      const selected = document.querySelector('input[name="mode"]:checked');
+      if (!group || !selected) return;
+      const options = Array.from(group.querySelectorAll('input[name="mode"]'));
+      group.style.setProperty('--active-index', Math.max(0, options.indexOf(selected)));
+    }
+
+    document.querySelectorAll('input[name="mode"]').forEach(input => {
+      input.addEventListener('change', updateModeIndicator);
+    });
+    window.addEventListener('resize', updateModeIndicator);
+    updateModeIndicator();
+
     function generateCalendar() {
       const monthValue = document.getElementById('monthPicker').value;
       if (!monthValue) {
@@ -227,6 +238,7 @@ button,input{font:inherit}
       buildCalendar();
 
       document.getElementById('modeSelector').classList.add('show');
+      updateModeIndicator();
       document.getElementById('legend').classList.add('show');
       document.getElementById('exportSection').classList.add('show');
 
